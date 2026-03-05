@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.2.1",
+    "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-popover": "^1.1.15",
     "@radix-ui/react-select": "^2.2.6",
@@ -19,15 +19,18 @@
     "date-fns": "^4.1.0",
     "lucide-react": "^0.541.0",
     "next": "15.5.0",
+    "radix-ui": "^1.4.3",
     "react": "19.1.0",
     "react-day-picker": "^9.9.0",
     "react-dom": "19.1.0",
     "react-flagkit": "^2.0.4",
-    "react-hook-form": "^7.62.0",
+    "react-hook-form": "^7.71.2",
     "react-international-phone": "^4.6.0",
     "react-phone-number-input": "^3.4.12",
+    "react-toastify": "^11.0.5",
+    "swr": "^2.4.1",
     "tailwind-merge": "^3.3.1",
-    "zod": "^4.1.1"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

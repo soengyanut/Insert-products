@@ -1,25 +1,37 @@
-"use client"
+"use client";
 
-import { Controller, useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { formSchema, FormSchema } from "@/Schemas/formSchema"
-import { format, parse } from "date-fns"
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { formSchema, FormSchema } from "../../app/Schemas/formSchema";
+import { format, parse } from "date-fns";
 
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select"
-import { countries } from "@/utils/Countries"
-import Flag from "react-flagkit"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from "@/components/ui/calendar"
-import { useState } from "react"
-import { CalendarIcon, Globe } from "lucide-react"
-import { PhoneInput } from "react-international-phone"
-import "react-international-phone/style.css"
+import { Input } from "./input";
+import { Button } from "./button";
+import {
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+} from "./select";
+import { countries } from "../../app/utils/Countries";
+import Flag from "react-flagkit";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Calendar } from "./calendar";
+import { useState } from "react";
+import { CalendarIcon, Globe } from "lucide-react";
+import { PhoneInput } from "react-international-phone";
+// import "react-international-phone/style.css";
 
 export default function Form() {
-  const [open, setOpen] = useState(false)
-  const { control, handleSubmit, formState: { errors }, register, trigger } = useForm({
+  const [open, setOpen] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    register,
+    trigger,
+  } = useForm({
     resolver: zodResolver(formSchema),
     mode: "onSubmit",
     reValidateMode: "onBlur",
@@ -30,31 +42,43 @@ export default function Form() {
   });
 
   const onSubmit = (data: FormSchema) => {
-    console.log("Form submitted:", data)
-  }
+    console.log("Form submitted:", data);
+  };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-4xl mx-auto p-6 border rounded-lg">
-
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-6 max-w-4xl mx-auto p-6 border rounded-lg"
+    >
       {/* Name and Email */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
+          <label htmlFor="name" className="block text-sm font-medium mb-2">
+            Name
+          </label>
           <Input placeholder="Full name" {...register("name")} />
-          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+          {errors.name && (
+            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+          )}
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
+          <label htmlFor="email" className="block text-sm font-medium mb-2">
+            Email
+          </label>
           <Input placeholder="Email" {...register("email")} />
-          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
         </div>
       </div>
 
       {/* Birth Date and Document */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="birthDate" className="block text-sm font-medium mb-2">Birth Date</label>
+          <label htmlFor="birthDate" className="block text-sm font-medium mb-2">
+            Birth Date
+          </label>
           <Controller
             control={control}
             name="birthDate"
@@ -64,8 +88,10 @@ export default function Form() {
                   <PopoverTrigger asChild>
                     <div className="relative">
                       <Input
-                        placeholder="MM/DD/YYYY"    
-                        value={field.value ? format(field.value, "MM/dd/yyyy") : ''}
+                        placeholder="MM/DD/YYYY"
+                        value={
+                          field.value ? format(field.value, "MM/dd/yyyy") : ""
+                        }
                         readOnly
                         className="cursor-pointer pr-10"
                       />
@@ -86,7 +112,11 @@ export default function Form() {
                     />
                   </PopoverContent>
                 </Popover>
-                {errors.birthDate && <p className="text-red-500 text-sm mt-1">{errors.birthDate.message}</p>}
+                {errors.birthDate && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.birthDate.message}
+                  </p>
+                )}
               </div>
             )}
           />
@@ -94,31 +124,51 @@ export default function Form() {
 
         {/* Document */}
         <div>
-          <label htmlFor="document" className="block text-sm font-medium mb-2">Document</label>
+          <label htmlFor="document" className="block text-sm font-medium mb-2">
+            Document
+          </label>
           <Input placeholder="00000000000" {...register("document")} />
-          {errors.document && <p className="text-red-500 text-sm mt-1">{errors.document.message}</p>}
+          {errors.document && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.document.message}
+            </p>
+          )}
         </div>
       </div>
 
       {/* Address and Zip Code */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="address" className="block text-sm font-medium mb-2">Address</label>
+          <label htmlFor="address" className="block text-sm font-medium mb-2">
+            Address
+          </label>
           <Input placeholder="Address" {...register("address")} />
-          {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address.message}</p>}
+          {errors.address && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.address.message}
+            </p>
+          )}
         </div>
 
         <div>
-          <label htmlFor="zipCode" className="block text-sm font-medium mb-2">Zip Code</label>
+          <label htmlFor="zipCode" className="block text-sm font-medium mb-2">
+            Zip Code
+          </label>
           <Input placeholder="00000000" {...register("zipCode")} />
-          {errors.zipCode && <p className="text-red-500 text-sm mt-1">{errors.zipCode.message}</p>}
+          {errors.zipCode && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.zipCode.message}
+            </p>
+          )}
         </div>
       </div>
 
       {/* Phone and Country */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium mb-2">Phone</label>
+          <label htmlFor="phone" className="block text-sm font-medium mb-2">
+            Phone
+          </label>
           <Controller
             control={control}
             name="phone"
@@ -132,9 +182,13 @@ export default function Form() {
                   }}
                   placeholder="Phone number"
                   defaultCountry="us"
-                  preferredCountries={['br', 'us', 'pt']}
+                  preferredCountries={["br", "us", "pt"]}
                 />
-                {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>}
+                {errors.phone && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.phone.message}
+                  </p>
+                )}
               </div>
             )}
           />
@@ -147,12 +201,17 @@ export default function Form() {
             rules={{ required: true }}
             render={({ field }) => (
               <div>
-                <label htmlFor="country" className="block text-sm font-medium mb-2">Country</label>
+                <label
+                  htmlFor="country"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Country
+                </label>
                 <Select
                   value={field.value}
                   onValueChange={(value) => {
                     field.onChange(value); // update RHF
-                    trigger("country");    // force validation
+                    trigger("country"); // force validation
                   }}
                 >
                   <SelectTrigger>
@@ -170,7 +229,9 @@ export default function Form() {
                   </SelectContent>
                 </Select>
                 {errors.country && (
-                  <p className="text-red-500 text-sm mt-1">{errors.country.message}</p>
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.country.message}
+                  </p>
                 )}
               </div>
             )}
@@ -179,7 +240,9 @@ export default function Form() {
       </div>
 
       {/* Button */}
-      <Button type="submit" className="w-full">Submit</Button>
+      <Button type="submit" className="w-full">
+        Submit
+      </Button>
     </form>
-  )
+  );
 }
